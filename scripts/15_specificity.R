@@ -8,7 +8,9 @@
 #   Positive values mean specificity. We added this contrast after seeing the results, and we
 #   repeat it under every specification of script 12.
 #   We also ask whether the processes are linked to both outcomes to the same degree, and whether
-#   gratitude stands out from the other five.
+#   gratitude stands out from the other five. We looked at gratitude because its coefficient was the
+#   largest, so we compare its advantage with the one that the largest of six equal links would show
+#   by chance (p_largest): the bootstrap estimates, centered on the observed ones, give that null.
 #   How: each model is fitted once with lmer. With its variance components held fixed, the fixed
 #   effects are generalized least squares, and every participant adds one matrix to the solution.
 #   Shuffling the condition (p values) or resampling participants within condition (intervals) is
@@ -72,6 +74,8 @@ J <- list(
   function() specificity("At least 30 prompts", d %>% filter(code %in% n_int$code[n_int$n >= 30])),
   function() specificity("Careless prompts removed", prepare(e %>% anti_join(flag, by = c("code", "date")))),
   function() specificity("Outcome on the previous day added", d, cov = "ym"),
+  function() specificity("Linear trend removed within person", detrend(d)),
+  function() specificity("Day in the program added", add_day(d), cov = "day_c", re = c("x", "day_c")),
   function() specificity("Hedonic and cognitive items", d, outs = ITEMS_OUT))
 att <- "data/private/attendance_ge4sessions.csv"
 if (file.exists(att)) J <- c(J, function() specificity("At least four sessions", d %>% filter(code %in% read_csv(att, show_col_types = FALSE)$code)))
@@ -82,10 +86,14 @@ links <- function(label, d) {
   ct <- function(w) { A <- matrix(sapply(L, function(q) est(q, isW, w)[1]), ncol = 2, byrow = TRUE, dimnames = list(PROCESSES, OUTCOMES)); W <- A[, 1]
     c(mean(W), mean(A[, 2]), mean(W) - mean(A[, 2]), W[["gratitude"]] - mean(W[names(W) != "gratitude"])) }
   o <- ct(rep(1, n)); set.seed(SEED); bt <- replicate(B, ct(boot_w(isW)))
+  wb <- function(w) sapply(L[paste("global_wellbeing", PROCESSES)], function(q) est(q, isW, w)[1])
+  gap <- function(v) max(v) - mean(v[-which.max(v)])
+  ow <- wb(rep(1, n)); set.seed(SEED); nul <- apply(replicate(B, wb(boot_w(isW))) - ow, 2, gap)
   tibble(scale = label, n = n, contrast = c("mean link, well-being", "mean link, regulation", "well-being minus regulation", "gratitude minus the other five, well-being"),
-         estimate = o, lo = apply(bt, 1, quantile, .025), hi = apply(bt, 1, quantile, .975), B = B)
+         estimate = o, lo = apply(bt, 1, quantile, .025), hi = apply(bt, 1, quantile, .975),
+         p_largest = c(NA, NA, NA, (1 + sum(nul >= gap(ow))) / (B + 1)), B = B)
 }
-J <- c(J, function() links("raw", d), function() links("standardized", dz))
+J <- c(J, function() links("raw", d), function() links("standardized", dz), function() links("linear trend removed", detrend(d)))
 R <- mclapply(J, function(f) f(), mc.cores = cores, mc.preschedule = FALSE)
 bad <- sapply(R, inherits, "try-error"); if (any(bad)) stop(R[bad][[1]])
 is_link <- sapply(R, function(r) "scale" %in% names(r))

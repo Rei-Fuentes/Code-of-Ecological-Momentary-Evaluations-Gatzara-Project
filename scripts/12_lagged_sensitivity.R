@@ -33,15 +33,18 @@ L <- list(
   run("Careless prompts removed", prepare(e %>% anti_join(flag, by = c("code", "date")))),
   run("Session-group intercept", d, y1 ~ y0 + x0 * arm + base + (1 | session_group) + (0 + x0 | code)),
   run("Outcome on the previous day added", d, y1 ~ y0 + ym + x0 * arm + base + (0 + x0 | code), lag2 = TRUE),
+  run("Linear trend removed within person", detrend(d)),
+  run("Day in the program added", add_day(d), y1 ~ y0 + x0 * arm + day_c + base + (0 + x0 + day_c || code)),
   run("Hedonic and cognitive items", d, outs = ITEMS_OUT))
 att <- "data/private/attendance_ge4sessions.csv"
 if (file.exists(att)) L <- c(L, list(run("At least four sessions", d %>% filter(code %in% read_csv(att, show_col_types = FALSE)$code))))
 full <- bind_rows(L); write_csv(full, "tables/lagged_sensitivity_full.csv")
-rev <- bind_rows(lapply(OUTCOMES, function(Y) bind_rows(lapply(PROCESSES, function(X) {
+reverse <- function(d, label) bind_rows(lapply(OUTCOMES, function(Y) bind_rows(lapply(PROCESSES, function(X) {
   z <- pairs_of(d, X, Y) %>% filter(nxt, !is.na(base)); z$arm <- ifelse(z$arm == "CBWT", .5, -.5)
-  bind_cols(tibble(outcome = Y, process = X), fit_term(MAIN, z, "x0")) })))) %>% mutate(p_fdr = p.adjust(p, "BH"), effect = "average", spec = "Reverse direction")
+  bind_cols(tibble(outcome = Y, process = X), fit_term(MAIN, z, "x0")) })))) %>% mutate(p_fdr = p.adjust(p, "BH"), effect = "average", spec = label)
+rev <- bind_rows(reverse(d, "Reverse direction"), reverse(detrend(d), "Reverse direction, linear trend removed"))
 base <- full %>% filter(spec == "Primary model") %>% select(effect, outcome, process, b0 = b)
 s <- bind_rows(full, rev) %>% left_join(base, by = c("effect", "outcome", "process")) %>% group_by(spec, effect) %>%
   summarise(n = max(n), pairs = max(pairs), sig_fdr = sum(p_fdr < .05), min_p_fdr = min(p_fdr), median_b = median(b), min_b = min(b), max_b = max(b),
-            r_primary = if (all(is.na(b0)) || spec[1] == "Reverse direction") NA else cor(b, b0), singular = sum(singular), .groups = "drop")
+            r_primary = if (all(is.na(b0)) || grepl("^Reverse", spec[1])) NA else cor(b, b0), singular = sum(singular), .groups = "drop")
 write_csv(s, "tables/lagged_sensitivity.csv"); print(s %>% mutate(across(where(is.numeric), ~ round(.x, 3))), n = 40, width = 200)

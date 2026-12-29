@@ -10,11 +10,11 @@ In a randomized trial, adults with chronic disease took part in one of two nine-
 
 | Question | Method | Scripts |
 |---|---|---|
-| 1. Do daily processes predict next-day well-being, and do these links differ between programs? | Multilevel models with random slopes | `11`, `12`, `14` |
+| 1. Do daily processes predict next-day well-being, and do these links differ between programs? | Multilevel models with random slopes | `11`, `12`, `14`, `15` |
 | 2. How much do the links vary between people? | Person-specific regressions and meta-analysis | `13` |
-| 3. Do daily experiences lead to one another differently in each program? | Multilevel networks and permutation tests | `21` to `24` |
+| 3. Do daily experiences lead to one another differently in each program? | Multilevel networks and permutation tests | `21` to `25` |
 
-An earlier version of the analysis used a two-day interval between process and outcome. The primary interval is now one day, and the two-day results are kept as a sensitivity analysis in `12` and `13`. The tag `v1-two-day` marks the earlier version.
+An earlier version of the analysis used a two-day interval between process and outcome. The primary interval is now one day, and the two-day results are kept as a sensitivity analysis in `12` and `13`. The first commit of this repository holds the earlier version.
 
 ## What you need
 
@@ -86,12 +86,13 @@ Every script opens with a short header that explains what it does and why, which
 | `07_session_groups.R` | Session groups | Table S9 |
 | `_lagged_functions.R` | Functions shared by scripts 06, 07 and 11 to 15 | |
 | `11_lagged_multilevel.R` | Average links and differences between programs | Table 3 |
-| `12_lagged_sensitivity.R` | The same models under 11 other choices, and in reverse | Tables S5 and S6 |
+| `12_lagged_sensitivity.R` | The same models under 13 other choices, and in reverse | Tables S5 and S6 |
 | `13_person_specific.R` | One coefficient per person, pooled, with condition as moderator | Tables 3, S7 and S8, Figure 2 |
 | `14_power_simulation.R` | Differences that the design could detect | Method, Supplement S4 |
 | `15_specificity.R` | Direct test of whether links are stronger for the processes that a program teaches | Results, Table S14 |
 | `21_networks.R`, `22_network_bootstrap.R`, `23_network_summaries.R` | Networks, their stability and their indices | Figure 3, Tables S10 and S11 |
 | `24_network_permutation.R` | Do the networks differ more than expected by chance? | Table S12 |
+| `25_network_trend.R` | The networks without the improvement during the programs | Supplement S6 |
 | `31_sudden_gains.R`, `32_gain_rates.R`, `33_gains_segment_length.R` | Sudden gains | Supplement S7, Table S13 |
 | `51_figures.R`, `52_figure1_consort.py` | Figures | Figures 1 to 3 |
 

@@ -28,6 +28,12 @@ prepare <- function(df, scale = c("center", "z")) {
   df %>% filter(phase == "intervention") %>% left_join(base, by = "code") %>% group_by(code) %>%
     mutate(across(all_of(VARS), f, .names = "{.col}_c")) %>% ungroup()
 }
+# Ratings rose during both programs, so a process and an outcome can be associated because both
+# improve over the weeks. detrend() subtracts each person's own linear trend from the centered
+# ratings; day_c is the day of the program, centered within person, in units of 30 days.
+add_day <- function(d) d %>% group_by(code) %>% mutate(day_c = as.numeric(date - min(date)) / 30, day_c = day_c - mean(day_c)) %>% ungroup()
+detrend <- function(d) add_day(d) %>% group_by(code) %>%
+  mutate(across(all_of(paste0(VARS, "_c")), ~ if (n() > 2) .x - day_c * sum(.x * day_c) / sum(day_c^2) else .x)) %>% ungroup()
 # y0 = Y(t), y1 = Y(t+1), ym = Y(t-1), x0 = X(t), xm = X(t-1); next/prev flag consecutive days.
 pairs_of <- function(d, Y, X) d %>% group_by(code) %>%
   mutate(y0 = .data[[paste0(Y, "_c")]], y1 = lead(y0), ym = lag(y0),

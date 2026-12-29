@@ -38,6 +38,7 @@ run 21_networks.R
 [ "${SKIP_LONG:-0}" = 1 ] || run 22_network_bootstrap.R        # several hours on one core
 run 23_network_summaries.R
 [ "${SKIP_LONG:-0}" = 1 ] || run 24_network_permutation.R      # several hours on one core
+run 25_network_trend.R
 
 # Supplement: sudden gains
 run 31_sudden_gains.R
