@@ -132,6 +132,8 @@ J67,RQ2,"mean link, CBT",0.08,2,"T('person_betas.csv').query(""outcome=='global_
 J68,Method; Abstract,power at 0.07,49,0,100*T('power_simulation.csv').query('effect==0.07').power.median()
 J69,Method; Abstract,power at 0.1,77,0,100*T('power_simulation.csv').query('effect==0.1').power.median()
 J70,Method; Abstract,power at 0.13,95,0,100*T('power_simulation.csv').query('effect==0.13').power.median()
-J71,RQ3,"permutation p, connections",@E,3,"row('network_permutation.csv', statistic='edges').p"
-J72,RQ3,"permutation p, overall strength",@G,3,"row('network_permutation.csv', statistic='global strength').p"
-J73,RQ3,"permutation p, largest difference",@M,3,"row('network_permutation.csv', statistic='largest edge difference').p"
+J71,RQ3,"permutation p, connections",0.043,3,"row('network_permutation.csv', statistic='edges').p"
+J72,RQ3,"permutation p, overall strength",0.216,3,"row('network_permutation.csv', statistic='global strength').p"
+J73,RQ3,"permutation p, largest difference",0.293,3,"row('network_permutation.csv', statistic='largest edge difference').p"
+J74,RQ3,"links of an item with itself, contemplative",6,0,"row('network_indices.csv', arm='CBWT', network='temporal').n_self_links"
+J75,RQ3,"links of an item with itself, CBT",7,0,"row('network_indices.csv', arm='CBT', network='temporal').n_self_links"

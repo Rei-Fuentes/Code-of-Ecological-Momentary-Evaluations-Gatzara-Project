@@ -28,6 +28,7 @@ net_summary <- function(model, kind) {
   M_sig[abs(M_sig) < THRESH] <- 0
   tibble(network = kind,
          n_edges_filtered     = sum(M_sig != 0),
+         n_self_links         = sum(diag(M_sig) != 0),   # links of an item with itself, included above
          filtered_density     = mean(M_sig != 0),
          global_strength_full = sum(abs(M_full)))
 }
@@ -41,7 +42,7 @@ idx <- bind_rows(
   net_summary(m_cbwt, "contemporaneous") %>% mutate(arm = "CBWT"),
   net_summary(m_cbt, "contemporaneous") %>% mutate(arm = "CBT")
 ) %>% left_join(gs_boot, by = c("arm", "network")) %>%
-  select(arm, network, n_edges_filtered, filtered_density, global_strength_full,
+  select(arm, network, n_edges_filtered, n_self_links, filtered_density, global_strength_full,
          gs_boot_mean, gs_lo, gs_hi, n_boot)
 write_csv(idx, "tables/network_indices.csv")
 cat("=== Network indices ===\n"); print(idx %>% mutate(across(where(is.numeric), ~ round(., 3))))

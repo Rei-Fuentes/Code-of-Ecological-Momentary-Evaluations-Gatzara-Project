@@ -66,7 +66,7 @@ Some steps take longer than the rest:
 | Step | What it does | Time |
 |---|---|---|
 | `22_network_bootstrap.R` | 2 × 1,000 refits of the network model | about 7 h on one core |
-| `24_network_permutation.R` | 2 × 2,000 refits of the network model | several hours, even on six cores |
+| `24_network_permutation.R` | 2 × 1,000 refits of the network model | about 1 h on eleven cores |
 | `33_gains_segment_length.R` | sudden gains with three segment lengths | about 15 min |
 
 `N_CORES=8 bash run_all.sh` spreads the work over several cores, and `SKIP_LONG=1` skips these steps and reuses their outputs.

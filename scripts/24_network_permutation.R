@@ -12,10 +12,10 @@
 # Output  tables/network_permutation.csv, tables/network_permutation_raw.csv
 # Reported in  Results, Research Question 3
 #
-# Long run: about an hour and a half with N_CORES=8 (B = 2,000).
+# Long run: about an hour with N_CORES=11 (B = 1,000).
 # =============================================================================
 suppressPackageStartupMessages({ library(dplyr); library(readr); library(mlVAR); library(parallel) })
-set.seed(20260519); B <- as.integer(Sys.getenv("B", "2000")); cores <- as.integer(Sys.getenv("N_CORES", "1"))
+set.seed(20260519); B <- as.integer(Sys.getenv("B", "1000")); cores <- as.integer(Sys.getenv("N_CORES", "1"))
 vars <- c("hedonic_wellbeing","cognitive_wellbeing","emotional_awareness","compassion","self_compassion",
           "positive_emotion_regulation","gratitude","negative_emotion_regulation","cognitive_reappraisal")
 d <- read_csv("data/processed/ema_analysis_ready.csv", show_col_types = FALSE) %>% filter(phase == "intervention") %>%
