@@ -5,13 +5,13 @@ What we do here
     standard indices (Curran, 2016; Meade & Craig, 2012): the longstring (the longest run of
     identical answers across the nine items, in item order) and the squared Mahalanobis distance
     over the same items (chi-square p value, df = 9). A prompt is flagged when longstring >= 8
-    or p < .001. We exclude nothing here; 15_phase1_sensitivity_careless.R refits Phase 1
+    or p < .001. We exclude nothing here; 12_lagged_sensitivity.R refits the models
     without the prompts with longstring >= 8.
 
 Input   data/processed/ema_analysis_ready.csv
 Output  tables/careless_responses_per_prompt.csv   one row per prompt
         tables/careless_responses_summary.csv      one row per participant
-Reported in  Method, Data quality; Supplementary S3; Table S9
+Reported in  Method, Data quality; Supplement S3; Table S4
 """
 from pathlib import Path
 import numpy as np

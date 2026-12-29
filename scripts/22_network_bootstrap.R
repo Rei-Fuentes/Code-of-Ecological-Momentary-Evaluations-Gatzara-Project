@@ -1,5 +1,5 @@
 # =============================================================================
-# 22_phase2_bootstrap.R · Phase 2: how stable are the networks?
+# 22_network_bootstrap.R · How stable are the networks?
 # =============================================================================
 # What we do here
 #   We resample participants with replacement within each arm (1,000 times per arm), refit the
@@ -12,7 +12,7 @@
 # Output  tables/mlvar_centrality_bootstrap_B1000_raw.csv
 #         tables/mlvar_centrality_bootstrap_B1000_summary.csv
 #         tables/mlvar_global_strength_B1000.csv
-# Reported in  Tables S2, S3 and S6; Supplementary S6
+# Reported in  Tables S10 and S11
 #
 # Long run: about 7 hours on one core, about 1 hour with N_CORES=8.
 # =============================================================================

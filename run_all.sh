@@ -2,7 +2,7 @@
 # Runs the whole analysis in order, from the raw export to the figures.
 #   bash run_all.sh                  everything
 #   N_CORES=8 bash run_all.sh        the network bootstrap on 8 cores (same results, faster)
-#   SKIP_LONG=1 bash run_all.sh      skip the three long steps and reuse their outputs in tables/
+#   SKIP_LONG=1 bash run_all.sh      skip the long steps and reuse their outputs in tables/
 # Each script writes its log to logs/. Afterwards, check the results with:
 #   python3 verify/verify.py
 set -euo pipefail
@@ -23,27 +23,25 @@ run 02_sample_descriptives.py
 run 03_baseline_balance.R
 run 04_psychometrics.R
 run 05_careless_responding.py
+run 06_daily_change.R
+run 07_session_groups.R
 
-run 11_phase1_lagged_mlm.R
-run 12_phase1_sensitivity_specification.R
-run 13_phase1_sensitivity_min30obs.R
-run 14_phase1_sensitivity_attendance.R
-run 15_phase1_sensitivity_careless.R
-run 16_phase1_sensitivity_session_group.R
-run 17_phase1_slopes_by_arm.R
-[ "${SKIP_LONG:-0}" = 1 ] || run 18_phase1_power_simr.R            # ~30 min
+# Research Questions 1 and 2: links between processes and next-day outcomes
+run 11_lagged_multilevel.R
+run 12_lagged_sensitivity.R
+run 13_person_specific.R
+run 14_power_simulation.R
 
-run 21_phase2_mlvar.R
-[ "${SKIP_LONG:-0}" = 1 ] || run 22_phase2_bootstrap.R             # several hours
-run 23_phase2_network_summaries.R
+# Research Question 3: networks
+run 21_networks.R
+[ "${SKIP_LONG:-0}" = 1 ] || run 22_network_bootstrap.R        # several hours on one core
+run 23_network_summaries.R
+[ "${SKIP_LONG:-0}" = 1 ] || run 24_network_permutation.R      # several hours on one core
 
-run 31_phase3_changepoints.R
-run 32_phase3_gain_rate_contrast.R
-[ "${SKIP_LONG:-0}" = 1 ] || run 33_phase3_minsize_sensitivity.R   # ~15 min
-
-run 41_phase4_idionomic.R
-run 42_phase4_meta_by_arm.R
-run 43_phase4_cluster_stability.R
+# Supplement: sudden gains
+run 31_sudden_gains.R
+run 32_gain_rates.R
+[ "${SKIP_LONG:-0}" = 1 ] || run 33_gains_segment_length.R     # about 15 minutes
 
 run 51_figures.R
 run 52_figure1_consort.py

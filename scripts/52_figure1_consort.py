@@ -68,14 +68,14 @@ arrow(CX + 1.1, 13.1, 8.55, 12.3)
 
 # ---- Allocation ----
 stage(11.5, "Allocation")
-box(CX, 11.5, 4.4, 1.1, "Enrolled and allocated\n(N = 159)")
+box(CX, 11.5, 4.4, 1.1, "Randomized\n(N = 159)")
 arrow(CX, 13.15, CX, 12.05)
 
 arrow(CX - 0.7, 10.95, LX + 0.4, 9.75)
 arrow(CX + 0.7, 10.95, RX - 0.4, 9.75)
 
-box(LX, 8.95, 3.9, 1.35, "Allocated to CBWT\n(strength-based)\nN = 80")
-box(RX, 8.95, 3.9, 1.35, "Allocated to CBT\n(barrier-based)\nN = 79")
+box(LX, 8.95, 3.9, 1.35, "Contemplative program\n(CBWT)\nn = 80")
+box(RX, 8.95, 3.9, 1.35, "Cognitive-behavioral\nprogram (CBT)\nn = 79")
 
 # ---- Post-allocation exclusions ----
 stage(6.55, "Post-allocation\nexclusions")
@@ -90,8 +90,8 @@ arrow(RX, 8.28, RX, 7.63)
 
 # ---- Analysis ----
 stage(4.05, "Analysis")
-box(LX, 4.05, 3.9, 1.55, "Analyzed\nN = 60\n(median 56 daily\nEMA observations)")
-box(RX, 4.05, 3.9, 1.55, "Analyzed\nN = 53\n(median 54 daily\nEMA observations)")
+box(LX, 4.05, 3.9, 1.55, "Analyzed (n = 60)\nMultilevel models: 59\nPerson-specific: 56\nNetwork: 57")
+box(RX, 4.05, 3.9, 1.55, "Analyzed (n = 53)\nMultilevel models: 52\nPerson-specific: 49\nNetwork: 50")
 arrow(LX, 5.48, LX, 4.83)
 arrow(RX, 5.48, RX, 4.83)
 

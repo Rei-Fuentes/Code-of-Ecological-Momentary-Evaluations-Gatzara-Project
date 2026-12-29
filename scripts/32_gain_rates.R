@@ -1,5 +1,5 @@
 # =============================================================================
-# 32_phase3_gain_rate_contrast.R · Phase 3: are gains more frequent in one arm?
+# 32_gain_rates.R · Are gains more frequent in one arm?
 # =============================================================================
 # What we do here
 #   We count gains per analysable participant (at least 28 intervention-phase prompts), including
@@ -11,7 +11,7 @@
 # Input   data/processed/ema_analysis_ready.csv
 #         tables/changepoints_all.csv
 # Output  tables/changepoint_rate_contrast.csv
-# Reported in  Abstract; Results, Phase 3
+# Reported in  Supplement S7
 # =============================================================================
 
 suppressPackageStartupMessages({ library(dplyr); library(readr) })

@@ -1,5 +1,5 @@
 # =============================================================================
-# 21_phase2_mlvar.R · Phase 2: daily networks in each arm
+# 21_networks.R · Daily networks in each arm
 # =============================================================================
 # What we do here
 #   We estimate a multilevel vector autoregression separately in each arm (Sahdra et al., 2025), with
@@ -13,7 +13,7 @@
 # Input   data/processed/ema_analysis_ready.csv
 # Output  tables/mlvar_cbwt.rds, tables/mlvar_cbt.rds
 #         tables/mlvar_centrality.csv, tables/mlvar_edges.csv, tables/mlvar_summary.csv
-# Reported in  Results, Phase 2; Figure 2; Supplementary S6
+# Reported in  Results, Research Question 3; Figure 3
 # =============================================================================
 
 suppressPackageStartupMessages({

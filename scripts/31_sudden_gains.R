@@ -1,5 +1,5 @@
 # =============================================================================
-# 31_phase3_changepoints.R · Phase 3: when do people change?
+# 31_sudden_gains.R · When do people change?
 # =============================================================================
 # What we do here
 #   Following Snippe et al. (2024), we look for sudden shifts in each participant's daily series with
@@ -15,7 +15,7 @@
 # Output  tables/changepoints_all.csv
 #         tables/changepoints_summary.csv
 #         tables/changepoint_sequence_tests.csv
-# Reported in  Results, Phase 3; Table S4; Figure S3; Supplementary S7
+# Reported in  Supplement S7; Table S13
 # =============================================================================
 
 suppressPackageStartupMessages({

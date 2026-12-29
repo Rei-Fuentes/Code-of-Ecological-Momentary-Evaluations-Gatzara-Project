@@ -1,11 +1,11 @@
 # =============================================================================
-# 33_phase3_minsize_sensitivity.R · Phase 3: does min.size change the picture?
+# 33_gains_segment_length.R · Does min.size change the picture?
 # =============================================================================
 # What we do here
 #   We repeat the change-point analysis with min.size of 10, 14 and 21.
 #     A. As first run during the project's statistical audit: all change-points (gains or not) in six
 #        key variables, with 200 permutations. Kept for the record.
-#     B. The full gain rule of 31_phase3_changepoints.R on the ten variables, with 1,000
+#     B. The full gain rule of 31_sudden_gains.R on the ten variables, with 1,000
 #        permutations. We reset the seed before each min.size, so min.size = 14 reproduces the main
 #        analysis exactly. This is the version reported.
 #

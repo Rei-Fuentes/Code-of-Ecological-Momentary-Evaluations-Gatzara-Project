@@ -13,7 +13,7 @@ Input   data/processed/ema_analysis_ready.csv
         data/private/sample_conditions.csv   (optional, not distributed) condition categories
         data/private/code_aliases.csv        (optional, not distributed) IDs spelled differently
 Output  tables/sample_descriptives.csv       one row per reported quantity
-Reported in  Abstract; Method; Results, Participant flow; Table 1; Tables S10 and S12
+Reported in  Abstract; Method; Results, Participant flow; Table 1; Tables S2 and S3
 
 Run from the repository root:  python3 scripts/02_sample_descriptives.py
 """
@@ -39,7 +39,7 @@ arm_label = {"CBWT": "strength_based", "CBT": "barrier_based"}
 add("participants", d.code.nunique(), "Method; Results, Participant flow")
 for arm, lab in arm_label.items():
     add(f"participants_{lab}", d.loc[d.arm == arm, "code"].nunique(), "Method; Results")
-add("daily_prompts_total", len(d), "Method, Data quality; Results; Table S9")
+add("daily_prompts_total", len(d), "Method, Data quality; Results; Table S4")
 add("baseline_prompts", int((d.phase == "baseline").sum()), "Supplementary")
 
 dur = d[d.phase == "intervention"]
@@ -51,9 +51,9 @@ for arm, lab in arm_label.items():
     add(f"intervention_obs_median_{lab}", float(s.median()), "Results, Participant flow; Table 1; Figure 1")
     add(f"intervention_obs_range_{lab}", f"{s.min()}-{s.max()}", "Table 1")
 
-# --- Analysis-specific samples (Table S12) ------------------------------------------------
-for thr, where in ((20, "Phase 2 (mlVAR); Table S12"), (28, "Phase 3 (change-points); Table S12"),
-                   (30, "Phase 1 sensitivity; Table S7")):
+# --- Analysis-specific samples (Table S3) ------------------------------------------------
+for thr, where in ((20, "Networks; Table S3"), (28, "Sudden gains; Table S3"),
+                   (30, "Sensitivity; Table S6")):
     keep = n_dur[n_dur >= thr]
     add(f"participants_ge{thr}obs", len(keep), where)
     for arm, lab in arm_label.items():
@@ -101,7 +101,7 @@ if alloc.exists():
 else:
     print("data/private/allocation.xlsx not found: demographics skipped")
 
-# --- Chronic condition categories (Table S10) ----------------------------------------------
+# --- Chronic condition categories (Table S2) ----------------------------------------------
 cond = ROOT / "data" / "private" / "sample_conditions.csv"
 if cond.exists():
     cats = {1: "Cardiovascular", 2: "Respiratory", 3: "Endocrine-metabolic", 4: "Neurological",
@@ -113,12 +113,12 @@ if cond.exists():
     c["primary"] = c.condition_codes.str.split(";").str[0].astype(int).map(cats)
     n = len(c)
     for cat, k in c.primary.value_counts().items():
-        add(f"condition_{cat}_n", int(k), "Table S10")
-        add(f"condition_{cat}_pct", round(100 * k / n, 1), "Method, Participants; Table S10")
+        add(f"condition_{cat}_n", int(k), "Table S2")
+        add(f"condition_{cat}_pct", round(100 * k / n, 1), "Method, Participants; Table S2")
         for arm, lab in arm_label.items():
-            add(f"condition_{cat}_{lab}_n", int(((c.primary == cat) & (c.arm == arm)).sum()), "Table S10")
+            add(f"condition_{cat}_{lab}_n", int(((c.primary == cat) & (c.arm == arm)).sum()), "Table S2")
 else:
-    print("data/private/sample_conditions.csv not found: Table S10 skipped")
+    print("data/private/sample_conditions.csv not found: Table S2 skipped")
 
 out = pd.DataFrame(rows)
 out.to_csv(OUT / "sample_descriptives.csv", index=False)

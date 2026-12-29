@@ -1,19 +1,19 @@
 # =============================================================================
-# 23_phase2_network_summaries.R · Phase 2: the numbers we report about the networks
+# 23_network_summaries.R · The numbers we report about the networks
 # =============================================================================
 # What we do here
 #   From the fitted networks and the bootstrap we compute: the filtered density and the number of
-#   significant edges with |beta| >= 0.05 (a descriptive threshold, also used to draw Figure 2); the
+#   significant edges with |beta| >= 0.05 (a descriptive threshold, also used to draw Figure 3); the
 #   global strength of the full network; the difference in temporal global strength between arms,
 #   pairing bootstrap iterations by their index; and how often each node ranks first or in the top
 #   three by temporal out-strength.
 #
 # Input   tables/mlvar_cbwt.rds, tables/mlvar_cbt.rds
-#         bootstrap files from 22_phase2_bootstrap.R
+#         bootstrap files from 22_network_bootstrap.R
 # Output  tables/network_indices.csv
 #         tables/network_strength_difference.csv
 #         tables/mlvar_rank_stability.csv
-# Reported in  Results, Phase 2; Tables S3 and S6
+# Reported in  Results, Research Question 3; Tables S11 and S12
 # =============================================================================
 
 suppressPackageStartupMessages({ library(dplyr); library(readr); library(tidyr); library(mlVAR) })
