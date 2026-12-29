@@ -84,11 +84,12 @@ Every script opens with a short header that explains what it does and why, which
 | `05_careless_responding.py` | Screening for careless answers | Supplement S3, Table S4 |
 | `06_daily_change.R` | Change in daily ratings during the programs | Table 2 |
 | `07_session_groups.R` | Session groups | Table S9 |
-| `_lagged_functions.R` | Functions shared by scripts 06, 07 and 11 to 14 | |
+| `_lagged_functions.R` | Functions shared by scripts 06, 07 and 11 to 15 | |
 | `11_lagged_multilevel.R` | Average links and differences between programs | Table 3 |
 | `12_lagged_sensitivity.R` | The same models under 11 other choices, and in reverse | Tables S5 and S6 |
 | `13_person_specific.R` | One coefficient per person, pooled, with condition as moderator | Tables 3, S7 and S8, Figure 2 |
 | `14_power_simulation.R` | Differences that the design could detect | Method, Supplement S4 |
+| `15_specificity.R` | Direct test of whether links are stronger for the processes that a program teaches | Results, Table S14 |
 | `21_networks.R`, `22_network_bootstrap.R`, `23_network_summaries.R` | Networks, their stability and their indices | Figure 3, Tables S10 and S11 |
 | `24_network_permutation.R` | Do the networks differ more than expected by chance? | Table S12 |
 | `31_sudden_gains.R`, `32_gain_rates.R`, `33_gains_segment_length.R` | Sudden gains | Supplement S7, Table S13 |
